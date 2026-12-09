@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anurayli.github.io/stormhue/sitemap.xml
