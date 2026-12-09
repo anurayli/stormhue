@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stormhue: Isle of Colors</title>
+<meta name="description" content="Kaptan Alin'le dört diyarın ışığını uyandır, Prizma Feneri'ni yeniden yak! Android için 3D platform macerası.">
+<meta property="og:title" content="Stormhue: Isle of Colors">
+<meta property="og:description" content="Wake the four lights with Captain Alin and relight the Prism Lighthouse! A 3D platform adventure for Android.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1fa6b8;--deep:#123a52;--dusk:#5a1f55;--sand:#f6e3bd;--paper:#fff8ec;--coral:#e8553d;--gold:#f2b632;--ink:#1d2430;--mute:#5d6676}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.3px;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+body.en .tr,body:not(.en) .en{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* üst menü */
+.nav{position:sticky;top:0;z-index:10;background:rgba(18,58,82,.92);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lilita One";font-size:22px}
+.brand img{width:38px;height:38px;border-radius:10px}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:800;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.9}.nav ul a:hover{opacity:1;text-decoration:underline}
+.lang{border:2px solid rgba(255,255,255,.6);background:none;color:#fff;font:800 14px Nunito;border-radius:20px;padding:6px 12px;cursor:pointer;min-height:36px}
+.lang:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.nav ul{display:none}.lang{margin-left:auto}}
+
+/* giriş */
+.hero{position:relative;color:#fff;min-height:min(82vh,760px);display:flex;align-items:flex-end;background:#2a1030}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,45,0) 30%,rgba(10,30,45,.82) 100%),linear-gradient(90deg,rgba(10,30,45,.55),rgba(10,30,45,0) 60%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(32px,6vw,72px);width:100%}
+.hero h1{font-size:clamp(40px,7vw,76px);text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.hero p{font-size:clamp(17px,2.2vw,22px);max-width:40ch;margin:12px 0 24px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;font:800 17px Nunito;text-decoration:none;border:0;cursor:pointer}
+.btn.play{background:var(--coral);color:#fff;box-shadow:0 5px 0 #a83322}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn small{display:block;font-size:12px;font-weight:600;opacity:.9;line-height:1.1}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#"><img src="img/ikon.jpg" alt="">Stormhue</a>
+  <ul>
+    <li><a href="#hikaye"><span class="tr">Hikâye</span><span class="en">Story</span></a></li>
+    <li><a href="#diyarlar"><span class="tr">Diyarlar</span><span class="en">Lands</span></a></li>
+    <li><a href="#ozellikler"><span class="tr">Özellikler</span><span class="en">Features</span></a></li>
+    <li><a href="#galeri"><span class="tr">Galeri</span><span class="en">Gallery</span></a></li>
+  </ul>
+  <button class="lang" id="lang" aria-label="Dil / Language">EN</button>
+</div></nav>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="Kaptan Alin tropik sahilde" fetchpriority="high">
+  <div class="wrap">
+    <h1>Stormhue: Isle of Colors</h1>
+    <p class="tr">Kaptan Alin'le dört diyarın ışığını uyandır, Prizma Feneri'ni yeniden yak!</p>
+    <p class="en">Wake the four lights with Captain Alin and relight the Prism Lighthouse!</p>
+    <div class="btns">
+      <span class="btn play" aria-disabled="true">▶ <span><span class="tr">Yakında Google Play'de<small>Şu an kapalı testte</small></span><span class="en">Coming soon to Google Play<small>Now in closed testing</small></span></span></span>
+      <a class="btn ghost" href="#hikaye"><span class="tr">Hikâyeyi oku</span><span class="en">Read the story</span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.story{background:var(--deep);color:#eaf6f8;padding:clamp(48px,7vw,96px) 0}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.story blockquote{margin:0 0 18px;font-family:"Lilita One";font-size:clamp(26px,3.4vw,38px);line-height:1.15;color:var(--gold)}
+.story p{margin:0 0 14px;max-width:60ch}
+.story img{border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
+</style>
+<section class="story" id="hikaye"><div class="wrap">
+  <div>
+    <blockquote><span class="tr">“Büyükannemin atlasında tek bir sözcük vardı: Stormhue.”</span><span class="en">“My grandmother's atlas held a single word: Stormhue.”</span></blockquote>
+    <p class="tr">Bir fırtına gecesi Kaptan Alin'in gemisi batar; uyandığında elinde yalnızca şapkası vardır. Adaların ortasındaki Prizma Feneri sönmüş, Deniz, Kum, Buz ve Ateş diyarlarının renkleri uykuya dalmıştır.</p>
+    <p class="tr">Ufka kaçmaya alışmış bu kaptan, ilk kez bir şeye doğru koşacak.</p>
+    <p class="en">One stormy night Captain Alin's ship goes down; he wakes on the shore with nothing but his hat. The Prism Lighthouse at the heart of the isles has gone dark, and the colors of Sea, Sand, Ice and Fire have fallen asleep.</p>
+    <p class="en">A captain who always ran toward the horizon is about to run toward something for the first time.</p>
+  </div>
+  <img src="img/kartpostal.jpg" alt="Alin'in kartpostalı ve bölüm pulları" loading="lazy">
+</div></section>
+
+<style>
+.lands{padding:clamp(48px,7vw,96px) 0;background:var(--sand)}
+.lands h2,.feat h2,.gal h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.land{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.07)}
+.land img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.land div{padding:14px 16px 18px}
+.land h3{font-size:24px;color:var(--c)}
+.land p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+</style>
+<section class="lands" id="diyarlar"><div class="wrap">
+  <h2><span class="tr">Dört diyar, 40 bölüm</span><span class="en">Four lands, 40 levels</span></h2>
+  <p class="lead"><span class="tr">Her diyarın sonunda nefes kesen bir kaçış ve yeniden yakılacak bir ışık seni bekliyor.</span><span class="en">At the end of every land waits a breathtaking escape and a light to rekindle.</span></p>
+  <div class="grid4">
+    <article class="land" style="--c:#2f8f3e"><img src="img/orman.jpg" alt="Tropik Orman" loading="lazy"><div><h3><span class="tr">Tropik Orman</span><span class="en">Tropic Jungle</span></h3><p class="tr">Palmiyeler, iskeleler ve sonunda kıyıyı yutmaya gelen gelgit dalgası.</p><p class="en">Palms, piers and, at the end, a tidal wave racing for the shore.</p></div></article>
+    <article class="land" style="--c:#c4532a"><img src="img/kanyon.jpg" alt="Kızıl Kanyon" loading="lazy"><div><h3><span class="tr">Kızıl Kanyon</span><span class="en">Crimson Canyon</span></h3><p class="tr">Çöken köprüler, rüzgâr sütunları ve kum fırtınasından kaçış.</p><p class="en">Crumbling bridges, wind columns and a run from the sandstorm.</p></div></article>
+    <article class="land" style="--c:#2a7fb8"><img src="img/buzul.jpg" alt="Buzul Zirveleri" loading="lazy"><div><h3><span class="tr">Buzul Zirveleri</span><span class="en">Frost Peaks</span></h3><p class="tr">Donmuş göller ve çatlayan buzun üstünde kızakla iniş.</p><p class="en">Frozen lakes and a sled ride across cracking ice.</p></div></article>
+    <article class="land" style="--c:#b4302b"><img src="img/album.jpg" alt="Volkan Adası kartpostalı" loading="lazy"><div><h3><span class="tr">Volkan Adası</span><span class="en">Volcano Isle</span></h3><p class="tr">Lav ve bazalt arasında Prizma Feneri'ne son tırmanış.</p><p class="en">The final climb up the Prism Lighthouse through lava and basalt.</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.feat{padding:clamp(48px,7vw,96px) 0}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.feat ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.feat li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.feat li b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sea);color:#fff;font-size:16px}
+.shots2{display:grid;gap:14px}
+.shots2 img{border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+@media(max-width:760px){.feat .wrap{grid-template-columns:1fr}}
+</style>
+<section class="feat" id="ozellikler"><div class="wrap">
+  <div>
+    <h2><span class="tr">Tek dokunuş, bol macera</span><span class="en">One tap, plenty of adventure</span></h2>
+    <ul class="tr">
+      <li><b>1</b><span>Tek dokunuşla koş ve zıpla; çift zıpla, duvardan sek, yuvarlan, süzül.</span></li>
+      <li><b>2</b><span>Halatta kay, vagona bin, sörf tahtasıyla dalgaları aş, yelken kanatla uç.</span></li>
+      <li><b>3</b><span>Her bölümde 3 gizli madalyon ve altın kabuklar; hepsini toplayana Alin'in Defteri'nde gizli bir sayfa.</span></li>
+      <li><b>4</b><span>Spiral kuleler, deniz fenerleri, batık gemiler ve diyarların unutulmuş izleri.</span></li>
+      <li><b>5</b><span>Kaptana yeni şapkalar, tüyler, ceketler ve aksesuarlar.</span></li>
+      <li><b>6</b><span>Çevrimdışı oynanır.</span></li>
+    </ul>
+    <ul class="en">
+      <li><b>1</b><span>One-tap run and jump; double jump, wall-bounce, roll and glide.</span></li>
+      <li><b>2</b><span>Ride ropes and carts, ride the waves on a surfboard, fly with a sail wing.</span></li>
+      <li><b>3</b><span>3 hidden medallions and golden shells in every level; collect them all to open a secret page in Alin's Notebook.</span></li>
+      <li><b>4</b><span>Spiral towers, lighthouses, sunken ships and forgotten traces of the lands.</span></li>
+      <li><b>5</b><span>New hats, feathers, coats and accessories for the captain.</span></li>
+      <li><b>6</b><span>Plays offline.</span></li>
+    </ul>
+  </div>
+  <div class="shots2">
+    <img src="img/sorf.jpg" alt="Sörf tahtasıyla dalgalarda" loading="lazy">
+    <img src="img/market.jpg" alt="Kaptan Alin'in kıyafet marketi" loading="lazy">
+  </div>
+</div></section>
+
+<style>
+.gal{padding:clamp(48px,7vw,96px) 0;background:var(--deep);color:#fff}
+.gal .lead{color:#b9d3dc}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 16px}
+.strip figure{flex:0 0 min(82%,720px);margin:0;scroll-snap-align:start}
+.strip img{border-radius:16px;aspect-ratio:20/9;object-fit:cover;width:100%}
+.strip figcaption{font-size:14px;color:#b9d3dc;padding-top:6px}
+.arrows{display:flex;gap:10px;margin-top:6px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:none;color:#fff;font-size:20px;cursor:pointer}
+</style>
+<section class="gal" id="galeri"><div class="wrap">
+  <h2><span class="tr">Galeri</span><span class="en">Gallery</span></h2>
+  <p class="lead"><span class="tr">Oyun içinden kareler (geliştirme sürümü).</span><span class="en">In-game shots (development build).</span></p>
+  <div class="strip" id="strip"></div>
+  <div class="arrows"><button id="prev" aria-label="Önceki">‹</button><button id="next" aria-label="Sonraki">›</button></div>
+</div></section>
+
+<style>
+footer{padding:32px 0 40px;background:#0c2638;color:#b9d3dc;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer a{color:#fff}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Stormhue: Isle of Colors</span>
+  <a href="https://sites.google.com/view/anurayli-privacypolicy/ana-sayfa"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a>
+  <span><span class="tr">İletişim</span><span class="en">Contact</span>: <a href="mailto:alinuraylii@gmail.com">alinuraylii@gmail.com</a></span>
+</div></footer>
+
+<script>
+{
+const shots=[["plaj","Tropik Orman · plaj","Tropic Jungle · beach"],["orman2","Tropik Orman","Tropic Jungle"],["sorf","Sörf tahtası","Surfboard"],["kanyon","Kızıl Kanyon","Crimson Canyon"],["buzsorf","Buzul Zirveleri · sörf","Frost Peaks · surfing"],["defter","Alin'in Defteri","Alin's Notebook"],["bitis","Bölüm sonu: madalyonlar","Level end: medallions"],["market","Market","Market"]];
+const strip=document.getElementById('strip');
+strip.innerHTML=shots.map(s=>`<figure><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><figcaption><span class="tr">${s[1]}</span><span class="en">${s[2]}</span></figcaption></figure>`).join('');
+const step=d=>strip.scrollBy({left:d*strip.clientWidth*0.8,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+strip.tabIndex=0;strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const btn=document.getElementById('lang');
+const set=en=>{document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'tr';btn.textContent=en?'TR':'EN';try{localStorage.setItem('dil',en?'en':'tr')}catch(e){}};
+let kayit=null;try{kayit=localStorage.getItem('dil')}catch(e){}
+const start=kayit?kayit==='en':!(navigator.language||'tr').toLowerCase().startsWith('tr');
+set(start);btn.onclick=()=>set(!document.body.classList.contains('en'));
+}
+</script>
+</body>
+</html>
